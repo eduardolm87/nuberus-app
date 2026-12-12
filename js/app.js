@@ -8,7 +8,7 @@
 
   // Acciones de las opciones. Para añadir una nueva acción, añade una entrada aquí.
   const ACTIONS = {
-    CLOSE: () => showScreen('map'),
+    CLOSE: () => { renderMap(); showScreen('map'); },
     GOTO: opt => showEvent(EventDB.byId(opt.Parameter)),
     // Parámetro 1 = ID del objeto. Si está vacío, parámetro 2 = keywords separadas por comas
     // y se da un objeto al azar que las tenga TODAS.
@@ -46,6 +46,7 @@
   // ---------- Mapa ----------
   function renderMap() {
     renderShortcuts();
+    renderItemsCount();
     const list = $('map-list');
     list.innerHTML = '';
     for (const region of MAP_LAYOUT) {
@@ -137,8 +138,39 @@
     showScreen('event');
   }
 
+  // ---------- Lista de objetos (todos los objetos del juego) ----------
+  function renderItemsCount() {
+    const total = ItemDB.items.length;
+    const out = ItemDB.items.filter(it => ItemDB.grantedTimes[it.ID] > 0).length;
+    $('items-count').textContent = `${out} de ${total} han salido`;
+  }
+
+  function showItemsList() {
+    const list = $('items-list');
+    list.innerHTML = '';
+    for (const it of ItemDB.items) {
+      const b = document.createElement('button');
+      const out = ItemDB.grantedTimes[it.ID] > 0;
+      b.className = 'btn area item-row' + (out ? ' granted' : '');
+      b.innerHTML = '<span></span><small></small>';
+      b.firstChild.textContent = it.Name || it.ID;
+      b.lastChild.textContent = out ? '✓' : '';
+      b.lastChild.setAttribute('aria-label', out ? 'ha salido' : 'no ha salido');
+      b.addEventListener('click', () => showItem(it, { fromList: true }));
+      list.appendChild(b);
+    }
+    if (!ItemDB.items.length) list.innerHTML = '<p class="hint">No hay objetos cargados.</p>';
+    showScreen('items');
+  }
+
+  $('btn-items').addEventListener('click', showItemsList);
+  $('btn-items-back').addEventListener('click', () => { renderMap(); showScreen('map'); });
+
   // ---------- Objeto (visor de cartas de objeto) ----------
-  function showItem(item) {
+  // fromList: se abre desde la lista de objetos (consulta): no se ha dado, y "Cerrar" vuelve a la lista.
+  let itemFromList = false;
+  function showItem(item, { fromList = false } = {}) {
+    itemFromList = fromList;
     item = item || ERROR_ITEM;
     $('item-name').textContent = item.Name;
     const body = $('item-text');
@@ -154,9 +186,13 @@
     $('item-valor-row').hidden = !item.ID;
     $('item-keywords').textContent = item.Keywords.join(' · ');
     $('item-id').textContent = item.ID || '';
-    $('item-kicker').hidden = !item.ID;
+    $('item-kicker').hidden = !item.ID || fromList;
+    $('item-close').textContent = fromList ? 'Volver a la lista' : 'Cerrar';
     showScreen('item');
   }
 
-  $('item-close').addEventListener('click', () => showScreen('map'));
+  $('item-close').addEventListener('click', () => {
+    if (itemFromList) showItemsList();
+    else { renderMap(); showScreen('map'); }
+  });
 })();

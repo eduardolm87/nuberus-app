@@ -153,3 +153,6 @@ select {
 .item-stats dd { margin: 0; padding: 8px 10px; font-family: var(--font-caps); letter-spacing: .04em; }
 .item-id { margin: 8px 0 0; color: var(--muted); font-size: 14px; text-align: right; font-family: var(--font-caps); }
 .event img[hidden], .item img[hidden] { display: none; }
+/* Lista de objetos */
+.region-items { margin-top: 28px; }
+.btn.item-row small { font-size: 22px; font-style: normal; color: var(--ink); min-width: 1em; text-align: right; }
