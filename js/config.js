@@ -4,7 +4,12 @@ const configData = {
   language: 'SPANISH',
   // true: al tocar un área se pregunta "¿Quieres robar un evento para…?" antes de robar.
   confirmDraw: false,
+  // true: al empezar la partida se abre directamente el evento de introducción (INTRO_EVENT_ID).
+  intro: true,
 };
+
+// Evento que se abre al empezar si la casilla "Intro" está marcada.
+const INTRO_EVENT_ID = 'EV_VL_CR_SPEC_INTRO_0';
 
 // Etiqueta de los eventos que salen en la lista de acceso directo del mapa.
 // Se abren sin pasar por el robo aleatorio (ignoran Hidden, CanRepeat y tipos).

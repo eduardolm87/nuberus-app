@@ -16,6 +16,7 @@
   };
 
   function showScreen(name) {
+    if (name !== 'event') stopAudio();
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
     window.scrollTo(0, 0);
   }
@@ -25,6 +26,7 @@
     e.preventDefault();
     configData.players = parseInt($('cfg-players').value, 10);
     configData.language = $('cfg-language').value;
+    configData.intro = $('cfg-intro').checked;
     const btn = $('btn-new-game');
     const status = $('title-status');
     btn.disabled = true;
@@ -34,7 +36,8 @@
       const [n] = await Promise.all([EventDB.load(), ItemDB.load()]);
       status.textContent = EventDB.fromCache || ItemDB.fromCache ? `Sin conexión: usando la última copia (${n} eventos).` : '';
       renderMap();
-      showScreen('map');
+      if (configData.intro) showEvent(EventDB.byId(INTRO_EVENT_ID));
+      else showScreen('map');
     } catch (err) {
       console.error(err);
       status.textContent = 'No se pudieron descargar los eventos. Revisa la conexión e inténtalo de nuevo.';
@@ -105,17 +108,49 @@
     $('modal-no').onclick = () => { $('modal').hidden = true; };
   });
 
+  // ---------- Audio del evento ----------
+  // Si el evento tiene AudioURL se intenta reproducir; cualquier error se ignora.
+  // Al cerrar el evento o cambiar a otro, el audio se detiene en el acto. Sin controles.
+  let audio = null;
+  function stopAudio() {
+    if (!audio) return;
+    try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (_) {}
+    audio = null;
+  }
+  function playAudio(url) {
+    stopAudio();
+    if (!url) return;
+    try {
+      const a = new Audio();
+      a.addEventListener('error', () => { if (audio === a) audio = null; });
+      a.src = url;
+      audio = a;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (_) { audio = null; }
+  }
+
+  // Texto entre *asteriscos* se muestra en cursiva.
+  function fillParagraph(p, text) {
+    String(text).split(/\*([^*]+)\*/).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) { const em = document.createElement('em'); em.textContent = part; p.appendChild(em); }
+      else p.appendChild(document.createTextNode(part));
+    });
+  }
+
   // ---------- Evento ----------
   function showEvent(ev) {
     ev = ev || ERROR_EVENT;
     if (ev.ID) EventDB.markShown(ev.ID);
+    playAudio(ev.AudioURL);
 
     $('event-title').textContent = ev.Title;
     const body = $('event-body');
     body.innerHTML = '';
     for (const para of String(ev.BodyText).split(/\n+/)) {
       const p = document.createElement('p');
-      p.textContent = para;
+      fillParagraph(p, para);
       body.appendChild(p);
     }
 

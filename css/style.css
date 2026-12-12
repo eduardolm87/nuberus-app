@@ -156,3 +156,8 @@ select {
 /* Lista de objetos */
 .region-items { margin-top: 28px; }
 .btn.item-row small { font-size: 22px; font-style: normal; color: var(--ink); min-width: 1em; text-align: right; }
+
+/* Casilla "Intro" de la portada */
+.field.check { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.field.check span { margin: 0; }
+.field.check input { width: 26px; height: 26px; margin: 0; accent-color: #000; }

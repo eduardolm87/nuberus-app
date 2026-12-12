@@ -71,6 +71,7 @@ const EventDB = (() => {
         BodyText: get('BodyText'),
         Hidden: bool(get('Hidden'), false),
         Image: get('Image'),
+        AudioURL: get('AudioURL'),
         CanRepeat: bool(get('CanRepeat'), true),
         Weight: parseFloat(get('Weight')) || 1,
         Options: options,
