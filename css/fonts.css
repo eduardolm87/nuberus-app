@@ -1,0 +1,5 @@
+/* Fuentes alojadas en el propio repo (licencia SIL Open Font License, Google Fonts). */
+@font-face { font-family: "UnifrakturMaguntia"; src: url(../fonts/UnifrakturMaguntia.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: normal; src: url(../fonts/IMFellEnglish-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url(../fonts/IMFellEnglish-Italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English SC"; src: url(../fonts/IMFellEnglishSC-Regular.woff2) format("woff2"); font-display: swap; }
