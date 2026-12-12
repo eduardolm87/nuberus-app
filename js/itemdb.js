@@ -12,6 +12,7 @@ const ItemDB = (() => {
   const CACHE_KEY = 'nuberus.items.csv';
   let items = [];
   let fromCache = false;
+  const grantedTimes = {};   // veces que se ha dado cada objeto en esta sesión (solo local)
 
   const splitList = s => String(s || '').toUpperCase().split(',').map(t => t.trim()).filter(Boolean);
 
@@ -26,6 +27,7 @@ const ItemDB = (() => {
         Text: get('Text'),
         Valor: parseFloat(get('Valor').replace(',', '.')) || 0,
         Keywords: splitList(get('Keywords')),
+        CanRepeat: /^(TRUE|VERDADERO)$/i.test(get('CanRepeat')),   // por defecto FALSE
         Image: get('Image'),
       };
     });
@@ -46,22 +48,31 @@ const ItemDB = (() => {
       console.warn('ItemDB: sin conexión, uso copia local', err);
     }
     items = rowsToItems(EventDB.parseCSV(csv));
+    for (const k in grantedTimes) delete grantedTimes[k];
     return items.length;
   }
 
   const byId = id => items.find(it => it.ID === String(id || '').trim()) || null;
 
   // Objeto al azar entre los que tienen TODAS las keywords pedidas (lista o texto separado por comas).
+  // Se saltan los objetos con CanRepeat = FALSE que ya se han dado en esta sesión.
   function randomWith(keywords) {
     const wanted = Array.isArray(keywords) ? keywords.map(k => String(k).trim().toUpperCase()).filter(Boolean) : splitList(keywords);
-    const pool = items.filter(it => wanted.every(k => it.Keywords.includes(k)));
+    const pool = items.filter(it => wanted.every(k => it.Keywords.includes(k)) && (it.CanRepeat || !grantedTimes[it.ID]));
     return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
   }
 
-  // Regla de GrantItem: si hay ID, ese objeto; si el ID está vacío, uno al azar con las keywords del 2º parámetro.
-  const grant = (id, keywords) => (String(id || '').trim() ? byId(id) : randomWith(keywords));
+  const markGranted = id => { grantedTimes[id] = (grantedTimes[id] || 0) + 1; };
 
-  return { load, byId, randomWith, grant, rowsToItems,
+  // Regla de GrantItem: si hay ID, ese objeto (siempre, aunque ya se haya dado);
+  // si el ID está vacío, uno al azar con las keywords del 2º parámetro. Cuenta el uso en la sesión.
+  function grant(id, keywords) {
+    const item = String(id || '').trim() ? byId(id) : randomWith(keywords);
+    if (item) markGranted(item.ID);
+    return item;
+  }
+
+  return { load, byId, randomWith, grant, markGranted, rowsToItems, grantedTimes,
     get items() { return items; }, get fromCache() { return fromCache; } };
 })();
 
