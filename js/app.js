@@ -55,7 +55,7 @@
         b.className = 'btn area';
         b.innerHTML = `<span></span><small>${count} ${count === 1 ? 'evento' : 'eventos'}</small>`;
         b.firstChild.textContent = area.name;
-        b.addEventListener('click', () => askDraw(area));
+        b.addEventListener('click', () => (configData.confirmDraw ? askDraw(area) : drawFor(area)));
         group.appendChild(b);
       }
       list.appendChild(group);
@@ -77,12 +77,17 @@
     }
   }
 
+  function drawFor(area) {
+    showEvent(EventDB.draw({ language: configData.language, requiredTags: [area.tag] }));
+  }
+
+  // Confirmación antes de robar (desactivada con configData.confirmDraw = false).
   function askDraw(area) {
     $('modal-text').textContent = `¿Quieres robar un evento para ${area.name}?`;
     $('modal').hidden = false;
     $('modal-yes').onclick = () => {
       $('modal').hidden = true;
-      showEvent(EventDB.draw({ language: configData.language, requiredTags: [area.tag] }));
+      drawFor(area);
     };
     $('modal-no').onclick = () => { $('modal').hidden = true; };
   }

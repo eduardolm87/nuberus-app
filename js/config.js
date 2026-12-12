@@ -2,6 +2,8 @@
 const configData = {
   players: 4,
   language: 'SPANISH',
+  // true: al tocar un área se pregunta "¿Quieres robar un evento para…?" antes de robar.
+  confirmDraw: false,
 };
 
 // Etiqueta de los eventos que salen en la lista de acceso directo del mapa.

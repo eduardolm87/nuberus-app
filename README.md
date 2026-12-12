@@ -5,7 +5,7 @@ App web (HTML, CSS y JavaScript sin dependencias) que acompaña al juego de mesa
 ## Cómo funciona
 
 - **Portada**: número de jugadores (1–8) e idioma (Español). "Nueva partida" descarga los eventos y empieza una sesión nueva (ShownTimes a 0).
-- **Mapa**: arriba, la lista **Acceso directo** con los eventos que llevan la etiqueta `SHORTCUT`; al tocar uno se abre directamente, sin filtros ni robo (sí suma ShownTimes). Debajo, las áreas agrupadas por región; al tocar una, pregunta "¿Quieres robar un evento para …?".
+- **Mapa**: arriba, la lista **Acceso directo** con los eventos que llevan la etiqueta `SHORTCUT`; al tocar uno se abre directamente, sin filtros ni robo (sí suma ShownTimes). Debajo, las áreas agrupadas por región; al tocar una se roba y se muestra un evento directamente (la pregunta "¿Quieres robar un evento para …?" sigue en el código y se activa con `configData.confirmDraw = true`).
 - **Evento**: título, texto y opciones. Sin opciones aparece "Cerrar". `GoTo` abre el evento indicado; si no existe, se muestra el evento de error.
 
 ## Datos
