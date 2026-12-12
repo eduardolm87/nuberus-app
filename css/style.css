@@ -129,3 +129,27 @@ select {
 @media (min-width: 700px) { .modal { align-items: center; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Objeto: carta con cabecera en barra negra y ficha de valor/claves */
+.item { margin-top: 10px; }
+.item-kicker {
+  font: 400 15px/1 var(--font-caps); letter-spacing: .18em; text-transform: uppercase; text-align: center;
+  background: var(--ink); color: var(--paper-2); margin: -20px -18px 16px; padding: 10px 12px;
+}
+.item-kicker[hidden] { display: none; }
+.item img { width: 100%; display: block; border: 2px solid var(--ink); margin-bottom: 16px; filter: grayscale(1) contrast(1.1); }
+.item h2 {
+  font: 400 34px/1.1 var(--font-gothic); text-align: center;
+  margin: 0 0 14px; padding-bottom: 12px; border-bottom: 3px double var(--rule);
+}
+#item-text p { margin: 0 0 14px; }
+/* La primera línea (reglas) en redonda; el resto (ambientación) en cursiva */
+#item-text p + p { font-style: italic; color: var(--ink-2); }
+.item-stats { margin: 18px 0 0; border: 2px solid var(--ink); }
+.item-stats > div { display: grid; grid-template-columns: 5.5em 1fr; }
+.item-stats > div + div { border-top: 1px solid var(--ink); }
+.item-stats > div[hidden] { display: none; }
+.item-stats dt { font: 16px/1.2 var(--font-caps); letter-spacing: .1em; background: var(--ink); color: var(--paper-2); padding: 10px; }
+.item-stats dd { margin: 0; padding: 8px 10px; font-family: var(--font-caps); letter-spacing: .04em; }
+.item-id { margin: 8px 0 0; color: var(--muted); font-size: 14px; text-align: right; font-family: var(--font-caps); }
+.event img[hidden], .item img[hidden] { display: none; }

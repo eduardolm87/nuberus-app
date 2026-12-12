@@ -3,12 +3,16 @@
   const $ = id => document.getElementById(id);
 
   const ERROR_EVENT = { ID: null, Title: 'Error', BodyText: 'Event cannot be found', Image: '', Options: [] };
+  const ERROR_ITEM = { ID: null, Name: 'Error', Text: 'Item cannot be found', Valor: 0, Keywords: [], Image: '' };
   const CLOSE_DEFAULT = { Text: 'Cerrar', Action: 'Close', Parameter: '' };
 
   // Acciones de las opciones. Para añadir una nueva acción, añade una entrada aquí.
   const ACTIONS = {
     CLOSE: () => showScreen('map'),
     GOTO: opt => showEvent(EventDB.byId(opt.Parameter)),
+    // Parámetro 1 = ID del objeto. Si está vacío, parámetro 2 = keywords separadas por comas
+    // y se da un objeto al azar que las tenga TODAS.
+    GRANTITEM: opt => showItem(ItemDB.grant(opt.Parameter, opt.Parameter2)),
   };
 
   function showScreen(name) {
@@ -24,10 +28,11 @@
     const btn = $('btn-new-game');
     const status = $('title-status');
     btn.disabled = true;
-    status.textContent = 'Descargando eventos…';
+    status.textContent = 'Descargando eventos y objetos…';
     try {
-      const n = await EventDB.load();       // nueva sesión: recarga eventos y pone ShownTimes a 0
-      status.textContent = EventDB.fromCache ? `Sin conexión: usando la última copia (${n} eventos).` : '';
+      // nueva sesión: recarga eventos (ShownTimes a 0) y objetos
+      const [n] = await Promise.all([EventDB.load(), ItemDB.load()]);
+      status.textContent = EventDB.fromCache || ItemDB.fromCache ? `Sin conexión: usando la última copia (${n} eventos).` : '';
       renderMap();
       showScreen('map');
     } catch (err) {
@@ -131,4 +136,27 @@
     }
     showScreen('event');
   }
+
+  // ---------- Objeto (visor de cartas de objeto) ----------
+  function showItem(item) {
+    item = item || ERROR_ITEM;
+    $('item-name').textContent = item.Name;
+    const body = $('item-text');
+    body.innerHTML = '';
+    for (const para of String(item.Text).split(/\n+/)) {
+      const p = document.createElement('p');
+      p.textContent = para;
+      body.appendChild(p);
+    }
+    const img = $('item-image');
+    if (item.Image) { img.src = item.Image; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    $('item-valor').textContent = item.ID ? `${String(item.Valor).replace('.', ',')} ${item.Valor === 1 ? 'oro' : 'oros'}` : '';
+    $('item-valor-row').hidden = !item.ID;
+    $('item-keywords').textContent = item.Keywords.join(' · ');
+    $('item-id').textContent = item.ID || '';
+    $('item-kicker').hidden = !item.ID;
+    showScreen('item');
+  }
+
+  $('item-close').addEventListener('click', () => showScreen('map'));
 })();

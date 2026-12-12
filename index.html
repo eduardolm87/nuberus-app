@@ -61,6 +61,24 @@
     </article>
   </section>
 
+  <!-- OBJETO -->
+  <section id="screen-item" class="screen">
+    <article class="card item">
+      <p class="item-kicker" id="item-kicker">Busca esta carta de objeto</p>
+      <img id="item-image" alt="" hidden>
+      <h2 id="item-name"></h2>
+      <div id="item-text"></div>
+      <dl class="item-stats">
+        <div id="item-valor-row"><dt>Valor</dt><dd id="item-valor"></dd></div>
+        <div><dt>Claves</dt><dd id="item-keywords"></dd></div>
+      </dl>
+      <p class="item-id" id="item-id"></p>
+      <div class="options">
+        <button class="btn option" id="item-close">Cerrar</button>
+      </div>
+    </article>
+  </section>
+
   <!-- CONFIRMACIÓN -->
   <div id="modal" class="modal" hidden>
     <div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-text">
@@ -74,6 +92,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/eventdb.js"></script>
+  <script src="js/itemdb.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
