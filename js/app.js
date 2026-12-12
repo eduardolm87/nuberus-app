@@ -3,12 +3,16 @@
   const $ = id => document.getElementById(id);
 
   const ERROR_EVENT = { ID: null, Title: 'Error', BodyText: 'Event cannot be found', Image: '', Options: [] };
+  const ERROR_ITEM = { ID: null, Name: 'Error', Text: 'Item cannot be found', Valor: 0, Keywords: [], Image: '' };
   const CLOSE_DEFAULT = { Text: 'Cerrar', Action: 'Close', Parameter: '' };
 
   // Acciones de las opciones. Para añadir una nueva acción, añade una entrada aquí.
   const ACTIONS = {
-    CLOSE: () => showScreen('map'),
+    CLOSE: () => { renderMap(); showScreen('map'); },
     GOTO: opt => showEvent(EventDB.byId(opt.Parameter)),
+    // Parámetro 1 = ID del objeto. Si está vacío, parámetro 2 = keywords separadas por comas
+    // y se da un objeto al azar que las tenga TODAS.
+    GRANTITEM: opt => showItem(ItemDB.grant(opt.Parameter, opt.Parameter2)),
   };
 
   function showScreen(name) {
@@ -24,10 +28,11 @@
     const btn = $('btn-new-game');
     const status = $('title-status');
     btn.disabled = true;
-    status.textContent = 'Descargando eventos…';
+    status.textContent = 'Descargando eventos y objetos…';
     try {
-      const n = await EventDB.load();       // nueva sesión: recarga eventos y pone ShownTimes a 0
-      status.textContent = EventDB.fromCache ? `Sin conexión: usando la última copia (${n} eventos).` : '';
+      // nueva sesión: recarga eventos (ShownTimes a 0) y objetos
+      const [n] = await Promise.all([EventDB.load(), ItemDB.load()]);
+      status.textContent = EventDB.fromCache || ItemDB.fromCache ? `Sin conexión: usando la última copia (${n} eventos).` : '';
       renderMap();
       showScreen('map');
     } catch (err) {
@@ -41,6 +46,7 @@
   // ---------- Mapa ----------
   function renderMap() {
     renderShortcuts();
+    renderItemsCount();
     const list = $('map-list');
     list.innerHTML = '';
     for (const region of MAP_LAYOUT) {
@@ -131,4 +137,62 @@
     }
     showScreen('event');
   }
+
+  // ---------- Lista de objetos (todos los objetos del juego) ----------
+  function renderItemsCount() {
+    const total = ItemDB.items.length;
+    const out = ItemDB.items.filter(it => ItemDB.grantedTimes[it.ID] > 0).length;
+    $('items-count').textContent = `${out} de ${total} han salido`;
+  }
+
+  function showItemsList() {
+    const list = $('items-list');
+    list.innerHTML = '';
+    for (const it of ItemDB.items) {
+      const b = document.createElement('button');
+      const out = ItemDB.grantedTimes[it.ID] > 0;
+      b.className = 'btn area item-row' + (out ? ' granted' : '');
+      b.innerHTML = '<span></span><small></small>';
+      b.firstChild.textContent = it.Name || it.ID;
+      b.lastChild.textContent = out ? '✓' : '';
+      b.lastChild.setAttribute('aria-label', out ? 'ha salido' : 'no ha salido');
+      b.addEventListener('click', () => showItem(it, { fromList: true }));
+      list.appendChild(b);
+    }
+    if (!ItemDB.items.length) list.innerHTML = '<p class="hint">No hay objetos cargados.</p>';
+    showScreen('items');
+  }
+
+  $('btn-items').addEventListener('click', showItemsList);
+  $('btn-items-back').addEventListener('click', () => { renderMap(); showScreen('map'); });
+
+  // ---------- Objeto (visor de cartas de objeto) ----------
+  // fromList: se abre desde la lista de objetos (consulta): no se ha dado, y "Cerrar" vuelve a la lista.
+  let itemFromList = false;
+  function showItem(item, { fromList = false } = {}) {
+    itemFromList = fromList;
+    item = item || ERROR_ITEM;
+    $('item-name').textContent = item.Name;
+    const body = $('item-text');
+    body.innerHTML = '';
+    for (const para of String(item.Text).split(/\n+/)) {
+      const p = document.createElement('p');
+      p.textContent = para;
+      body.appendChild(p);
+    }
+    const img = $('item-image');
+    if (item.Image) { img.src = item.Image; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    $('item-valor').textContent = item.ID ? `${String(item.Valor).replace('.', ',')} ${item.Valor === 1 ? 'oro' : 'oros'}` : '';
+    $('item-valor-row').hidden = !item.ID;
+    $('item-keywords').textContent = item.Keywords.join(' · ');
+    $('item-id').textContent = item.ID || '';
+    $('item-kicker').hidden = !item.ID || fromList;
+    $('item-close').textContent = fromList ? 'Volver a la lista' : 'Cerrar';
+    showScreen('item');
+  }
+
+  $('item-close').addEventListener('click', () => {
+    if (itemFromList) showItemsList();
+    else { renderMap(); showScreen('map'); }
+  });
 })();

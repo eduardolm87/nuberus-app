@@ -58,7 +58,8 @@ const EventDB = (() => {
       const options = [];
       for (let k = 1; k <= 3; k++) {
         const text = get(`Opt${k}_Text`);
-        if (text) options.push({ Text: text, Action: get(`Opt${k}_Action`) || 'Close', Parameter: get(`Opt${k}_Param`) });
+        if (text) options.push({ Text: text, Action: get(`Opt${k}_Action`) || 'Close',
+          Parameter: get(`Opt${k}_Param`), Parameter2: get(`Opt${k}_Param2`) });
       }
       return {
         ID: get('ID'),

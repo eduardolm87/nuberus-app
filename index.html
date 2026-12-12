@@ -49,6 +49,20 @@
     </div>
     <p class="hint">Toca el área donde está tu personaje.</p>
     <div id="map-list"></div>
+    <div class="region region-items">
+      <h3>Objetos</h3>
+      <button class="btn area" id="btn-items"><span>Objetos del juego</span><small id="items-count"></small></button>
+    </div>
+  </section>
+
+  <!-- LISTA DE OBJETOS -->
+  <section id="screen-items" class="screen">
+    <header class="bar">
+      <h2>Objetos</h2>
+      <button class="btn ghost small" id="btn-items-back">Volver al mapa</button>
+    </header>
+    <p class="hint">✓ = ha salido al menos una vez en esta partida.</p>
+    <div id="items-list" class="region"></div>
   </section>
 
   <!-- EVENTO -->
@@ -58,6 +72,24 @@
       <h2 id="event-title"></h2>
       <div id="event-body"></div>
       <div id="event-options" class="options"></div>
+    </article>
+  </section>
+
+  <!-- OBJETO -->
+  <section id="screen-item" class="screen">
+    <article class="card item">
+      <p class="item-kicker" id="item-kicker">Busca esta carta de objeto</p>
+      <img id="item-image" alt="" hidden>
+      <h2 id="item-name"></h2>
+      <div id="item-text"></div>
+      <dl class="item-stats">
+        <div id="item-valor-row"><dt>Valor</dt><dd id="item-valor"></dd></div>
+        <div><dt>Claves</dt><dd id="item-keywords"></dd></div>
+      </dl>
+      <p class="item-id" id="item-id"></p>
+      <div class="options">
+        <button class="btn option" id="item-close">Cerrar</button>
+      </div>
     </article>
   </section>
 
@@ -74,6 +106,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/eventdb.js"></script>
+  <script src="js/itemdb.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
