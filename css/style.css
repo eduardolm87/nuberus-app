@@ -17,6 +17,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 html, body { margin: 0; min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; }
 body {
   background:
     radial-gradient(120% 60% at 50% -10%, #2a343a 0%, transparent 60%),
