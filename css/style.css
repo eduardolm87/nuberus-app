@@ -75,6 +75,7 @@ select {
 .region-castle  { --region: #8d8fb0; }
 .region-tower   { --region: #b07a7a; }
 .region-dungeon { --region: #7c6a8a; }
+.region-shortcut { --region: var(--accent); margin-top: 16px; }
 
 /* Evento */
 .event { margin-top: 8px; }

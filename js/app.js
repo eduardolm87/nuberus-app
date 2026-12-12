@@ -40,6 +40,7 @@
 
   // ---------- Mapa ----------
   function renderMap() {
+    renderShortcuts();
     const list = $('map-list');
     list.innerHTML = '';
     for (const region of MAP_LAYOUT) {
@@ -58,6 +59,21 @@
         group.appendChild(b);
       }
       list.appendChild(group);
+    }
+  }
+
+  // Lista de acceso directo: abre el evento sin filtros ni robo (sí suma ShownTimes).
+  function renderShortcuts() {
+    const list = $('shortcut-list');
+    list.innerHTML = '';
+    const evs = EventDB.withTag(SHORTCUT_TAG, configData.language);
+    $('shortcut-group').hidden = evs.length === 0;
+    for (const ev of evs) {
+      const b = document.createElement('button');
+      b.className = 'btn area';
+      b.textContent = ev.Title || ev.ID;
+      b.addEventListener('click', () => showEvent(ev));
+      list.appendChild(b);
     }
   }
 

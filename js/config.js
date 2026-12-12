@@ -4,6 +4,10 @@ const configData = {
   language: 'SPANISH',
 };
 
+// Etiqueta de los eventos que salen en la lista de acceso directo del mapa.
+// Se abren sin pasar por el robo aleatorio (ignoran Hidden, CanRepeat y tipos).
+const SHORTCUT_TAG = 'SHORTCUT';
+
 // Mapa: regiones y áreas. "tag" es la etiqueta de ubicación de los eventos (columna Tags de EventDefs).
 const MAP_LAYOUT = [
   { region: 'VILLAGE', name: 'Pueblo', areas: [

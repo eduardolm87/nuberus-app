@@ -125,10 +125,13 @@ const EventDB = (() => {
 
   const countFor = params => candidates(params).length;
 
+  // Eventos de acceso directo: solo se filtran por idioma y por la etiqueta indicada.
+  const withTag = (tag, language = 'SPANISH') => events.filter(e => e.Tags.includes(tag) && e.Tags.includes(language));
+
   const byId = id => events.find(e => e.ID === id) || null;  // para opciones GoTo
   const markShown = id => { shownTimes[id] = (shownTimes[id] || 0) + 1; };
 
-  return { load, draw, countFor, byId, markShown, parseCSV, rowsToEvents,
+  return { load, draw, countFor, withTag, byId, markShown, parseCSV, rowsToEvents,
     get events() { return events; }, get fromCache() { return fromCache; }, shownTimes };
 })();
 
