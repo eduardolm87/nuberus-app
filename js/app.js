@@ -218,7 +218,9 @@
     }
     const img = $('item-image');
     if (item.Image) { img.src = item.Image; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
-    $('item-valor').textContent = item.ID ? `${String(item.Valor).replace('.', ',')} ${item.Valor === 1 ? 'oro' : 'oros'}` : '';
+    // En pantalla, un Valor de 0,5 se muestra como 0 (en la hoja sigue siendo 0,5).
+    const valor = item.Valor === 0.5 ? 0 : item.Valor;
+    $('item-valor').textContent = item.ID ? `${String(valor).replace('.', ',')} ${valor === 1 ? 'oro' : 'oros'}` : '';
     $('item-valor-row').hidden = !item.ID;
     $('item-kicker').hidden = !item.ID || fromList;
     $('item-close').textContent = fromList ? 'Volver a la lista' : 'Cerrar';
