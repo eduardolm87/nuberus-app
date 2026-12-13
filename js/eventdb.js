@@ -56,7 +56,7 @@ const EventDB = (() => {
     return rows.slice(1).filter(r => (r[col('ID')] || '').trim()).map(r => {
       const get = n => (col(n) >= 0 ? (r[col(n)] || '').trim() : '');
       const options = [];
-      for (let k = 1; k <= 3; k++) {
+      for (let k = 1; k <= 4; k++) {   // hasta 4 opciones (Opt4_* va al final de la hoja)
         const text = get(`Opt${k}_Text`);
         if (text) options.push({ Text: text, Action: get(`Opt${k}_Action`) || 'Close',
           Parameter: get(`Opt${k}_Param`), Parameter2: get(`Opt${k}_Param2`) });
