@@ -12,7 +12,7 @@ App web (HTML, CSS y JavaScript sin dependencias) que acompaña al juego de mesa
 
 ## Datos
 
-Los objetos se leen igual de la pestaña **ItemDefs** (`ITEMS_CSV_URL` en `js/itemdb.js`; columnas ID, Name, Text, Valor, Keywords, CanRepeat, Image, Notes). En EventDefs cada opción tiene `OptN_Param` y `OptN_Param2`.
+Los objetos se leen igual de la pestaña **ItemDefs** (`ITEMS_CSV_URL` en `js/itemdb.js`; columnas ID, Name, Text, Valor, Keywords, CanRepeat, Image, Notes). En EventDefs cada evento tiene hasta 4 opciones (Opt1..Opt4; las columnas de Opt4 están al final de la hoja) y cada opción tiene `OptN_Param` y `OptN_Param2`.
 
 Los eventos se leen de la pestaña **EventDefs** de la hoja "NUBERUS - CALCULOS", publicada en la web como CSV (`EVENTS_CSV_URL` en `js/eventdb.js`). Los cambios en la hoja tardan unos minutos en verse. Si no hay conexión, la app usa la última copia descargada.
 
