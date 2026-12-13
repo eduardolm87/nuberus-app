@@ -6,7 +6,14 @@ const configData = {
   confirmDraw: false,
   // true: al empezar la partida se abre directamente el evento de introducción (INTRO_EVENT_ID).
   intro: true,
+  // Multiplicador Global de Dificultad de la sesión: se fija al empezar según DIFFICULTY_BY_PLAYERS.
+  difficultyMultiplier: 1,
 };
+
+// Multiplicador Global de Dificultad según el número de jugadores (GDD: Dynamic Difficulty).
+// Las dificultades escritas como [[X]] en los textos se muestran como X × multiplicador,
+// redondeado al entero más cercano, mínimo 1.
+const DIFFICULTY_BY_PLAYERS = { 1: 0.55, 2: 0.7, 3: 0.85, 4: 1.0, 5: 1.15, 6: 1.3, 7: 1.45, 8: 1.6 };
 
 // Evento que se abre al empezar si la casilla "Intro" está marcada.
 const INTRO_EVENT_ID = 'EV_VL_CR_SPEC_INTRO_0';
