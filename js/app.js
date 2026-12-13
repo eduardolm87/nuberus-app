@@ -25,6 +25,7 @@
   $('config-form').addEventListener('submit', async e => {
     e.preventDefault();
     configData.players = parseInt($('cfg-players').value, 10);
+    configData.difficultyMultiplier = DIFFICULTY_BY_PLAYERS[configData.players] || 1;
     configData.language = $('cfg-language').value;
     configData.intro = $('cfg-intro').checked;
     const btn = $('btn-new-game');
@@ -130,14 +131,6 @@
     } catch (_) { audio = null; }
   }
 
-  // Texto entre *asteriscos* se muestra en cursiva.
-  function fillParagraph(p, text) {
-    String(text).split(/\*([^*]+)\*/).forEach((part, i) => {
-      if (!part) return;
-      if (i % 2) { const em = document.createElement('em'); em.textContent = part; p.appendChild(em); }
-      else p.appendChild(document.createTextNode(part));
-    });
-  }
 
   // ---------- Evento ----------
   function showEvent(ev) {
@@ -150,7 +143,7 @@
     body.innerHTML = '';
     for (const para of String(ev.BodyText).split(/\n+/)) {
       const p = document.createElement('p');
-      fillParagraph(p, para);
+      TextFormat.render(p, para);
       body.appendChild(p);
     }
 
@@ -163,7 +156,7 @@
     for (const opt of options) {
       const b = document.createElement('button');
       b.className = 'btn option';
-      b.textContent = opt.Text;
+      TextFormat.render(b, opt.Text);
       b.addEventListener('click', () => {
         const action = ACTIONS[String(opt.Action).replace(/\s+/g, '').toUpperCase()] || ACTIONS.CLOSE;
         action(opt);
@@ -212,7 +205,7 @@
     body.innerHTML = '';
     for (const para of String(item.Text).split(/\n+/)) {
       const p = document.createElement('p');
-      p.textContent = para;
+      TextFormat.render(p, para);
       body.appendChild(p);
     }
     const img = $('item-image');
