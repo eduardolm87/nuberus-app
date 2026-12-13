@@ -102,6 +102,14 @@
     $('modal-no').onclick = () => { $('modal').hidden = true; };
   }
 
+  // X de la esquina del evento: cierra el evento (vuelve al mapa) tras confirmar.
+  $('event-close').addEventListener('click', () => {
+    $('modal-text').textContent = '¿Cerrar este evento y volver al mapa?';
+    $('modal').hidden = false;
+    $('modal-yes').onclick = () => { $('modal').hidden = true; ACTIONS.CLOSE(); };
+    $('modal-no').onclick = () => { $('modal').hidden = true; };
+  });
+
   $('btn-end-game').addEventListener('click', () => {
     $('modal-text').textContent = '¿Terminar la partida y volver a la portada?';
     $('modal').hidden = false;
@@ -212,8 +220,6 @@
     if (item.Image) { img.src = item.Image; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
     $('item-valor').textContent = item.ID ? `${String(item.Valor).replace('.', ',')} ${item.Valor === 1 ? 'oro' : 'oros'}` : '';
     $('item-valor-row').hidden = !item.ID;
-    $('item-keywords').textContent = item.Keywords.join(' · ');
-    $('item-id').textContent = item.ID || '';
     $('item-kicker').hidden = !item.ID || fromList;
     $('item-close').textContent = fromList ? 'Volver a la lista' : 'Cerrar';
     showScreen('item');
