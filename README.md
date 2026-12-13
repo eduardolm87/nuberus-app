@@ -14,6 +14,15 @@ App web (HTML, CSS y JavaScript sin dependencias) que acompaña al juego de mesa
 
 Los objetos se leen igual de la pestaña **ItemDefs** (`ITEMS_CSV_URL` en `js/itemdb.js`; columnas ID, Name, Text, Valor, Keywords, CanRepeat, Image, Notes). En EventDefs cada evento tiene hasta 4 opciones (Opt1..Opt4; las columnas de Opt4 están al final de la hoja) y cada opción tiene `OptN_Param` y `OptN_Param2`.
 
+### Formato de textos y dificultad dinámica
+
+Los textos de la hoja (BodyText, textos de opción y textos de objeto) pasan por `TextFormat` (`js/textfmt.js`) antes de mostrarse:
+
+- `[[X]]`: dificultad dinámica. Se muestra en negrita como X × Multiplicador Global de Dificultad, redondeado al entero más cercano (mínimo 1, sin máximo). El multiplicador se fija al empezar la partida según el número de jugadores (`DIFFICULTY_BY_PLAYERS` en `js/config.js`: 1 = 0,55 … 4 = 1 … 8 = 1,6).
+- `*texto*`: cursiva.
+
+Para añadir más códigos, añade una entrada a `TextFormat.CODES`.
+
 Los eventos se leen de la pestaña **EventDefs** de la hoja "NUBERUS - CALCULOS", publicada en la web como CSV (`EVENTS_CSV_URL` en `js/eventdb.js`). Los cambios en la hoja tardan unos minutos en verse. Si no hay conexión, la app usa la última copia descargada.
 
 ## Archivos
