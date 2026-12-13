@@ -218,9 +218,9 @@
     }
     const img = $('item-image');
     if (item.Image) { img.src = item.Image; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
-    // En pantalla, un Valor de 0,5 se muestra como 0 (en la hoja sigue siendo 0,5).
-    const valor = item.Valor === 0.5 ? 0 : item.Valor;
-    $('item-valor').textContent = item.ID ? `${String(valor).replace('.', ',')} ${valor === 1 ? 'oro' : 'oros'}` : '';
+    // En pantalla, el Valor se redondea a la baja (0,5 -> 0; 1,5 -> 1). En la hoja no cambia.
+    const valor = Math.floor(Number(item.Valor) || 0);
+    $('item-valor').textContent = item.ID ? `${valor} ${valor === 1 ? 'oro' : 'oros'}` : '';
     $('item-valor-row').hidden = !item.ID;
     $('item-kicker').hidden = !item.ID || fromList;
     $('item-close').textContent = fromList ? 'Volver a la lista' : 'Cerrar';
